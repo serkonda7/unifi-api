@@ -1,0 +1,46 @@
+{
+  "name": "unifi-api",
+  "description": "TypeScript client for the UniFi Site Manager API",
+  "version": "0.1.0",
+  "keywords": [
+    "unifi",
+    "ubiquiti",
+    "site-manager",
+    "api",
+    "client"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "generate": "openapi-ts -i ./openapi/site-manager-1.0.0.json -o ./src/generated",
+    "lint": "biome check --write",
+    "lint:ci": "biome ci",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "docs": "bun run scripts/generate-docs.ts",
+    "build": "tsc -p tsconfig.build.json && bun run scripts/build.ts",
+    "prepack": "bun run generate && bun run build",
+    "pack": "bun pm pack --filename unifi-api.tgz"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.4",
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14",
+    "@hey-api/openapi-ts": "~0.0.0-next-20260824173136",
+    "@types/bun": "~1.4.4",
+    "typescript": "~7.0.2"
+  }
+}
