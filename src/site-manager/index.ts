@@ -53,7 +53,7 @@ export type { ListSitesOptions, Site, SitesResource } from './resources/sites'
  * upstream response of the proxied UniFi application.
  *
  * ```ts
- * import { createUnifiClient } from 'unifi-api'
+ * import { createUnifiClient } from '@serkonda7/unifi-api'
  *
  * const unifi = createUnifiClient({ apiKey: process.env.UNIFI_API_KEY! })
  *

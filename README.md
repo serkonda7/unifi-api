@@ -1,4 +1,8 @@
 # unifi-api
+[![CI][ci-badge]][ci-status]
+[![npm version][npm-badge]][npm-link]
+[![npm updated][npm-date-badge]][npm-link]
+
 TypeScript client for the UniFi Site Manager API.
 
 
@@ -14,7 +18,7 @@ The authors provide this client as-is and make no guarantees regarding correctne
 
 ## 📦 Installation
 ```sh
-bun install unifi-api
+bun install @serkonda7/unifi-api
 ```
 
 
@@ -27,7 +31,7 @@ Site Manager endpoints are rate limited — a client that exceeds its limit rece
 
 ### Create the client
 ```ts
-import { createUnifiClient } from 'unifi-api'
+import { createUnifiClient } from '@serkonda7/unifi-api'
 
 const unifi = createUnifiClient({
   apiKey: process.env.UNIFI_API_KEY!,
@@ -39,7 +43,7 @@ Each client owns an isolated instance, so auth can't leak between clients. Rotat
 
 ### Make requests
 ```ts
-import { createUnifiClient, UnifiApiError } from 'unifi-api'
+import { createUnifiClient, UnifiApiError } from '@serkonda7/unifi-api'
 
 const unifi = createUnifiClient({ apiKey: process.env.UNIFI_API_KEY! })
 
@@ -112,7 +116,7 @@ See the Network API docs at https://developer.ui.com/network and the Protect API
 The raw hey-api functions (`listHosts`, `getHostById`, `listSites`, `listDevices`, `getIspMetrics`, `queryIspMetrics`, `listSdWanConfigs`, `getSdWanConfigById`, `getSdWanConfigStatus`) are exported too. They return `{ data, error }` unions. Configure the shared singleton:
 
 ```ts
-import { client, listHosts } from 'unifi-api'
+import { client, listHosts } from '@serkonda7/unifi-api'
 
 client.setConfig({ auth: process.env.UNIFI_API_KEY! })
 
@@ -136,3 +140,11 @@ Note: the generated `connector*` functions cannot be used for real requests (the
 The UniFi Site Manager API and its specification are provided by Ubiquiti Inc. under their terms.
 
 <!-- TODO: choose a license for this package -->
+
+
+<!-- links -->
+[ci-badge]: https://github.com/serkonda7/unifi-api/actions/workflows/ci.yml/badge.svg
+[ci-status]: https://github.com/serkonda7/unifi-api/actions/workflows/ci.yml
+[npm-badge]: https://nodei.co/npm/@serkonda7/unifi-api.png?style=shields&data=v&color=blue
+[npm-date-badge]: https://nodei.co/npm/@serkonda7/unifi-api.png?style=shields&data=u,d&color=blue
+[npm-link]: https://www.npmjs.com/package/@serkonda7/unifi-api

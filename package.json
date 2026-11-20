@@ -1,7 +1,7 @@
 {
-  "name": "unifi-api",
+  "name": "@serkonda7/unifi-api",
   "description": "TypeScript client for the UniFi Site Manager API",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "keywords": [
     "unifi",
     "ubiquiti",
@@ -9,6 +9,14 @@
     "api",
     "client"
   ],
+  "homepage": "https://github.com/serkonda7/unifi-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serkonda7/unifi-api"
+  },
+  "bugs": {
+    "url": "https://github.com/serkonda7/unifi-api/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

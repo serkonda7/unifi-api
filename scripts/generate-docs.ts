@@ -30,7 +30,7 @@ const TARGETS: DocTarget[] = [
 		title: 'UniFi Site Manager client',
 		outFile: 'unifi-client.html',
 		placeholder: 'Filter methods, e.g. hosts, iterate, GET /v1/sites',
-		usage: `import { createUnifiClient } from 'unifi-api'
+		usage: `import { createUnifiClient } from '@serkonda7/unifi-api'
 
 const unifi = createUnifiClient({
   apiKey: process.env.UNIFI_API_KEY!, // created at unifi.ui.com → API
