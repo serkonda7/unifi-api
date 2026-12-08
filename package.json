@@ -34,7 +34,7 @@
     "generate": "openapi-ts -i ./openapi/site-manager-1.0.0.json -o ./src/generated",
     "lint": "biome check --write",
     "lint:ci": "biome ci",
-    "check": "tsc --noEmit",
+    "typecheck": "bun check",
     "test": "bun test",
     "docs": "bun run scripts/generate-docs.ts",
     "build": "tsc -p tsconfig.build.json && bun run scripts/build.ts",

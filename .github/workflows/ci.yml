@@ -20,7 +20,7 @@ jobs:
         with:
           node-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bun run check
+      - run: bun run typecheck
       - run: bun run lint:ci
       - run: bun test
       - run: bun run build
