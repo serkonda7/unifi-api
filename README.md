@@ -3,17 +3,11 @@
 [![npm version][npm-badge]][npm-link]
 [![npm updated][npm-date-badge]][npm-link]
 
-TypeScript client for the UniFi Site Manager API.
+TypeScript client for the UniFi Site Manager API _(v1.0.0)_.
 
-
-## ℹ️ Disclaimer
-This project is an _unofficial_ API client for the UniFi Site Manager API.
-
-It is not affiliated with, endorsed by, or sponsored by Ubiquiti Inc. UniFi and related trademarks are the property of Ubiquiti Inc.
-
-Use of this package requires a UniFi account and a Site Manager API key.
-
-The authors provide this client as-is and make no guarantees regarding correctness, availability, compatibility, or future changes of the UniFi Site Manager API.
+> **Disclaimer:**
+> _unofficial_ client, not affiliated with or endorsed by Ubiquiti Inc.; UniFi and related trademarks belong to their owners.
+> Requires a UniFi account and a Site Manager API key. Provided as-is, without warranty.
 
 
 ## 📦 Installation
@@ -25,7 +19,7 @@ bun install @serkonda7/unifi-api
 ## 🚀 Usage
 Also check out the official UniFi Site Manager API docs: https://developer.ui.com/site-manager-api/
 
-To get an API key, sign in at https://unifi.ui.com, open the API section, and create an API key. Personal API keys can only reach consoles owned by your account; organization API keys can reach all consoles in the organization.
+To create an API key, sign in at https://unifi.ui.com, and open the API section. All consoles owned by the account are reached
 
 Site Manager endpoints are rate limited — a client that exceeds its limit receives HTTP 429 with a `Retry-After` header.
 
@@ -126,20 +120,8 @@ const { data, error } = await listHosts({ query: { pageSize: '50' } })
 Note: the generated `connector*` functions cannot be used for real requests (the spec's wildcard path is not expanded) — use `unifi.connector` instead.
 
 
-## 🛠️ Development
-- `bun install` — install dependencies
-- `bun run generate` — regenerate `src/generated` from `openapi/site-manager-1.0.0.json`
-- `bun run check` — type-check the project
-- `bun run lint` — lint/format with Biome
-- `bun test` — run the test suite
-- `bun run build` — build the package
-- `bun run docs` — generate the method reference
-
-
 ## 📜 License
 The UniFi Site Manager API and its specification are provided by Ubiquiti Inc. under their terms.
-
-<!-- TODO: choose a license for this package -->
 
 
 <!-- links -->
